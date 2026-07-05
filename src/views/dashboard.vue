@@ -1,106 +1,60 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
 
-const products = ref([
-  {
-    id: 1,
-    name: 'Ericsson Router',
-    quantity: 0
-  },
-  {
-    id: 2,
-    name: 'Ericsson Radio',
-    quantity: 0
-  },
-  {
-    id: 3,
-    name: 'Ericsson Analytics',
-    quantity: 0
-  }
-])
+const router = useRouter()
 
-function increase(product) {
-  product.quantity++
+function startRegistration() {
+  router.push('/register')
 }
-
-function decrease(product) {
-  if (product.quantity > 0) {
-    product.quantity--
-  }
-}
-
-const totalItems = computed(() => {
-  return products.value.reduce(
-    (sum, product) => sum + product.quantity,
-    0
-  )
-})
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-950 text-white p-10">
+  <div class="min-h-screen bg-slate-950 text-white flex items-center justify-center">
 
-    <img
-      src="/logo.svg"
-      class="h-12 mb-6"
-      alt="Ericsson Logo"
-    />
+    <div class="bg-slate-900 p-10 rounded-2xl shadow-2xl w-[700px]">
 
-    <h1 class="text-4xl font-bold mb-8">
-      Ericsson Services Dashboard
-    </h1>
-
-    <div class="grid grid-cols-3 gap-6">
-
-      <div
-        v-for="product in products"
-        :key="product.id"
-        class="bg-slate-900 p-6 rounded-xl shadow-lg"
-      >
-
-        <h2 class="text-xl font-semibold mb-4">
-          {{ product.name }}
-        </h2>
-
-        <div class="flex items-center gap-4">
-
-          <button
-            @click="decrease(product)"
-            class="bg-red-600 px-4 py-2 rounded"
-          >
-            -
-          </button>
-
-          <span class="text-2xl">
-            {{ product.quantity }}
-          </span>
-
-          <button
-            @click="increase(product)"
-            class="bg-green-600 px-4 py-2 rounded"
-          >
-            +
-          </button>
-
-        </div>
-
+      <!-- Ericsson Logo -->
+      <div class="flex justify-center mb-6">
+        <img
+          src="/logo.svg"
+          alt="Ericsson"
+          class="h-14"
+        />
       </div>
 
-    </div>
+      <!-- Title -->
+      <h1 class="text-4xl font-bold text-center mb-4">
+        Ericsson Customer Onboarding
+      </h1>
 
-    <div class="mt-10 bg-slate-900 p-6 rounded-xl">
+      <!-- Description -->
+      <p class="text-gray-300 text-center mb-10">
+        Welcome to the Ericsson Customer Registration Portal.
+        Please register yourself to begin the onboarding process.
+      </p>
 
-      <h2 class="text-2xl font-bold">
-        Cart Total: {{ totalItems }} Items
-      </h2>
+      <!-- Registration Card -->
+      <div
+        class="bg-slate-800 rounded-xl p-8 hover:bg-slate-700 transition cursor-pointer"
+        @click="startRegistration"
+      >
 
-      <router-link to="/cart">
+        <h2 class="text-2xl font-bold mb-3">
+          Register Customer
+        </h2>
+
+        <p class="text-gray-300 mb-6">
+          Fill in your basic details including
+          name, phone number and city.
+        </p>
+
         <button
-          class="mt-4 bg-blue-600 px-6 py-3 rounded-lg"
+          class="bg-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-700"
         >
-          Go To Cart
+          Start Registration
         </button>
-      </router-link>
+
+      </div>
 
     </div>
 
