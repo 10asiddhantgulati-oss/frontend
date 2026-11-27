@@ -15,28 +15,23 @@
       </div>
 
       <div class="flex gap-4">
-        <router-link to="/login">
-          <button
-            class="px-5 py-2 border border-slate-600 rounded-lg"
-          >
-            Login
-          </button>
-        </router-link>
+        <button
+          class="px-5 py-2 bg-emerald-600 rounded-lg hover:bg-emerald-700"
+          @click="openSuperset"
+        >
+          Login for Superset
+        </button>
 
-        <router-link to="/signup">
-          <button
-            class="px-5 py-2 bg-blue-600 rounded-lg hover:bg-blue-700"
-          >
-            Sign Up
+        <router-link to="/register">
+          <button class="px-5 py-2 border border-slate-600 rounded-lg hover:border-blue-500">
+            CRM Registration
           </button>
         </router-link>
       </div>
 
     </nav>
 
-    <div
-      class="flex flex-col items-center justify-center text-center mt-24"
-    >
+    <div class="flex flex-col items-center justify-center text-center mt-24 px-6">
 
       <h1 class="text-6xl font-bold mb-6">
         Ericsson Store
@@ -46,31 +41,40 @@
         Network Solutions Marketplace
       </p>
 
-      <p class="text-slate-400 max-w-xl mb-8">
-        Manage enterprise networking products,
-        analytics and procurement through a
-        single platform.
+      <p class="text-slate-400 max-w-xl mb-10">
+        Access telecom analytics through Apache Superset,
+        or start the CRM customer onboarding registration flow.
       </p>
 
-      <div class="flex gap-4">
-        <router-link to="/login">
-          <button
-            class="bg-blue-600 px-8 py-3 rounded-lg"
-          >
-            Login
-          </button>
-        </router-link>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <button
+          class="bg-emerald-600 px-8 py-3 rounded-lg font-semibold hover:bg-emerald-700"
+          @click="openSuperset"
+        >
+          Login for Superset
+        </button>
 
-        <router-link to="/signup">
-          <button
-            class="border border-slate-600 px-8 py-3 rounded-lg"
-          >
-            Sign Up
+        <router-link to="/register">
+          <button class="border border-slate-600 px-8 py-3 rounded-lg font-semibold hover:border-blue-500">
+            Go to CRM Registration
           </button>
         </router-link>
       </div>
+
+      <p class="text-slate-500 text-sm mt-8">
+        Superset opens at <span class="text-blue-300">http://localhost:8088</span> (port 8088)
+      </p>
 
     </div>
 
   </div>
 </template>
+
+<script setup>
+const SUPERSET_LOGIN_URL = 'http://localhost:8088/login/'
+
+function openSuperset() {
+  // Direct navigation — smooth and reliable (no iframe nesting)
+  window.location.href = SUPERSET_LOGIN_URL
+}
+</script>

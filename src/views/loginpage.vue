@@ -21,6 +21,16 @@
         Login
       </button>
 
+      <div class="divider">or</div>
+
+      <button class="secondary" @click="openSuperset">
+        Access Superset Dashboard
+      </button>
+
+      <p class="superset-hint">
+        Analytics at http://localhost:8088/ (port 8088)
+      </p>
+
     </div>
 
   </div>
@@ -36,6 +46,10 @@ const email = ref('')
 const password = ref('')
 
 const router = useRouter()
+
+function openSuperset() {
+  router.push('/superset')
+}
 
 async function login() {
 
@@ -130,6 +144,28 @@ button:hover{
 
     background:#0056b3;
 
+}
+
+.divider {
+  text-align: center;
+  margin: 18px 0 12px;
+  color: #888;
+  font-size: 14px;
+}
+
+button.secondary {
+  background: #059669;
+}
+
+button.secondary:hover {
+  background: #047857;
+}
+
+.superset-hint {
+  margin-top: 12px;
+  text-align: center;
+  color: #666;
+  font-size: 12px;
 }
 
 </style>
